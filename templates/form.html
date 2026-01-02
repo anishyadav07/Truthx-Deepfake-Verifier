@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Upload Media</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container" style="padding-top:40px">
+        <div class="card" style="max-width:720px;margin:auto">
+            <h2 style="margin-top:0;color:#e6eef8">E-Raksha Hackathon — Upload Media</h2>
+            <form action="/upload" method="post" enctype="multipart/form-data" class="uploader">
+                <label class="file-drop">
+                    <input class="file-input" type="file" name="media_file" accept="image/*,video/*" required>
+                    <div style="pointer-events:none">
+                        <strong>Click to choose or drop a file</strong>
+                        <div class="hint">Image or video — MP4, MOV, AVI also supported</div>
+                    </div>
+                </label>
+                <div class="file-preview">
+                    <div class="preview-thumb">PREVIEW</div>
+                    <div style="flex:1">
+                        <div class="preview-name">No file selected</div>
+                        <div style="margin-top:12px" class="controls">
+                            <button class="btn" type="submit">Verify</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

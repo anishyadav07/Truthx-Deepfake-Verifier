@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Deepfake Verification</title>
+        <link rel="stylesheet" href="/static/css/styles.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">E-R</div>
+            <div>
+                <div class="title">E-Raksha Hackathon — Cybersecurity</div>
+                <div class="subtitle">Deepfake Verifier: analyze images & videos for manipulation</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2 style="margin-top:0;color:#e6eef8">Upload & Analyze</h2>
+                <p class="hint">Drop or choose an image / video file. Add a caption to help analyze context.</p>
+
+                <form class="uploader" action="/upload" method="POST" enctype="multipart/form-data">
+                    <label class="file-drop">
+                        <input class="file-input" type="file" name="media_file" accept="image/*,video/*" required>
+                        <div style="pointer-events:none">
+                            <strong>Click to choose or drop a file</strong>
+                            <div class="hint">Supports: png, jpg, jpeg, mp4, avi, mov</div>
+                        </div>
+                    </label>
+
+                    <div class="file-preview">
+                        <div class="preview-thumb">PREVIEW</div>
+                        <div style="flex:1">
+                            <div class="preview-name">No file selected</div>
+                            <textarea name="caption" class="input-caption" placeholder="Describe the media (optional)" rows="4"></textarea>
+                            <div style="margin-top:10px" class="controls">
+                                <button class="btn" type="submit">Verify</button>
+                                <button type="button" class="btn ghost" onclick="document.querySelector('.input-caption').value=''">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top:0;color:#e6eef8">How it works</h3>
+                <p class="hint">We combine image/video forensic heuristics, metadata checks and caption analysis to estimate the probability of AI generation.</p>
+                <div style="margin-top:18px" class="meta">
+                    <div class="chip">Forensics</div>
+                    <div class="chip">Metadata</div>
+                    <div class="chip">Caption AI</div>
+                </div>
+                <p style="margin-top:18px" class="hint">Results are heuristic and educational — verify before acting on them.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

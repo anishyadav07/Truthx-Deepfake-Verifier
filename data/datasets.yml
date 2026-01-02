@@ -1,0 +1,36 @@
+# Dataset manifest for E-Raksha prototype
+# Note: Many benchmark datasets require registration or Kaggle access.
+# Update the `download` field with credentials or local paths as needed.
+
+datasets:
+  - name: FaceForensics++
+    type: video
+    source: "https://github.com/ondyari/FaceForensics"
+    notes: "Public research dataset; requires following repo instructions to prepare videos. Large (tens of GB)."
+    download: "git+repo:https://github.com/ondyari/FaceForensics"
+    local_dir: data/faceforensics
+    requires: manual
+
+  - name: DFDC (Deepfake Detection Challenge)
+    type: video
+    source: "https://www.kaggle.com/c/deepfake-detection-challenge"
+    notes: "Requires Kaggle access and agreement; use Kaggle CLI to download. Large archive."
+    download: "kaggle:deepfake-detection-challenge"
+    local_dir: data/dfdc
+    requires: kaggle
+
+  - name: VoxCeleb
+    type: audio/video
+    source: "http://www.robots.ox.ac.uk/~vgg/data/voxceleb/"
+    notes: "Speaker datasets for audio-based tasks; follow site instructions to download."
+    download: "manual"
+    local_dir: data/voxceleb
+    requires: manual
+
+  - name: Small demo set (examples)
+    type: mixed
+    source: "local or public sample URLs"
+    notes: "Small set of public example files for local testing."
+    download: "https://example.com/sample1.mp4,https://example.com/sample2.jpg"
+    local_dir: data/demo
+    requires: direct

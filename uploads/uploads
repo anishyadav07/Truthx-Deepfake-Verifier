@@ -1,0 +1,14 @@
+@app.route('/upload', methods=['POST'])
+def upload():
+    if 'media_file' not in request.files:
+        return "No file part"
+
+    file = request.files['media_file']
+
+    if file.filename == '':
+        return "No file selected"
+
+    filename = secure_filename(file.filename)
+    file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+
+    return f"File uploaded successfully: {filename}"

@@ -1,0 +1,8 @@
+flask
+opencv-python
+pillow
+werkzeug
+pyyaml
+requests
+scipy
+matplotlib

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Authenticity Analysis Result</title>
+        <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card result-card" style="max-width:760px;margin:auto">
+            <h2 style="margin:0;color:#e6eef8">E-Raksha Hackathon — Authenticity Analysis</h2>
+            <p class="hint">Cybersecurity demo: heuristic results to help identify manipulated media.</p>
+
+            <p class="label"><b>Media Type:</b> {{ media_type }}</p>
+
+            <div class="score-circle" role="status">
+                <div class="score-value">{{ final_score|default('N/A') }}%</div>
+            </div>
+
+            <div class="score-label">Probability that this media is AI-generated</div>
+
+            {% if caption_score is not none and caption_score != 0 %}
+                <p class="label"><b>Caption AI Probability:</b> {{ caption_score }}%</p>
+            {% elif caption_score == 0 %}
+                <p class="label"><b>Caption Analysis:</b> Caption provided but low AI probability (0%)</p>
+            {% else %}
+                <p class="label"><b>Caption Analysis:</b> No caption provided</p>
+            {% endif %}
+
+            <div style="margin-top:18px" class="card">
+                <h3 style="margin-top:0;color:#e6eef8">Evidence & Breakdown</h3>
+
+                <div style="display:flex;gap:18px;align-items:start">
+                  <div style="flex:1">
+                    {% if evidence and evidence.thumbnail %}
+                      <img src="{{ evidence.thumbnail }}" alt="thumbnail" style="width:100%;border-radius:8px;box-shadow:0 8px 24px rgba(2,6,23,0.6)">
+                      <div style="display:flex;gap:8px;margin-top:8px">
+                        {% if evidence.edges %}
+                        <img src="{{ evidence.edges }}" alt="edges" style="width:120px;border-radius:6px;">
+                        {% endif %}
+                        <div style="flex:1">
+                          <p class="label"><b>Detector:</b> {{ evidence.detector_detail.result if evidence.detector_detail and evidence.detector_detail.result else (evidence.detector_detail.detail if evidence.detector_detail and evidence.detector_detail.detail else 'N/A') }}</p>
+                          <p class="hint">Risk: <b>{{ evidence.detector_detail.risk if evidence.detector_detail and evidence.detector_detail.risk else 'N/A' }}</b></p>
+                        </div>
+                      </div>
+                    {% else %}
+                      <p class="hint">No visual evidence available.</p>
+                    {% endif %}
+                  </div>
+
+                  <div style="width:260px">
+                    <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:10px">
+                      <h4 style="margin:0 0 8px 0;color:#e6eef8">Score Breakdown</h4>
+                      <div style="display:flex;flex-direction:column;gap:8px">
+                        {% for k,v in breakdown.items() %}
+                          <div style="display:flex;justify-content:space-between"><div class="hint">{{ k.replace('_',' ').title() }}</div><div><b>{{ v }}%</b></div></div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+                <div class="hint">Presented at E-Raksha Hackathon</div>
+                <a class="footer-link" href="/">Analyze another file</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
